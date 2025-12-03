@@ -1,84 +1,84 @@
 public class Main {
     public static void main (String[] args){
-        System.out.println("=== SISTEMA DE GESTIÓN DE BIBLIOTECA ===");
-        System.out.println("Aplicación Java de consola iniciada.\n");
+        System.out.println("=== SISTEMA DE GESTION DE BIBLIOTECA ===");
+        System.out.println("Aplicacion Java de consola iniciada.\n");
         
         // Crear una biblioteca
         Library library = new Library("Biblioteca Central");
         
         // Crear algunos libros
         Book book1 = new Book("El Quijote", "978-84-376-0494-7", "Miguel de Cervantes", 1605);
-        Book book2 = new Book("Cien años de soledad", "978-84-376-0495-4", "Gabriel García Márquez", 1967);
+        Book book2 = new Book("Cien años de soledad", "978-84-376-0495-4", "Gabriel Garcia Marquez", 1967);
         Book book3 = new Book("1984", "978-84-376-0496-1", "George Orwell", 1949);
-        Book book4 = new Book("El amor en los tiempos del cólera", "978-84-376-0497-8", "Gabriel García Márquez", 1985);
+        Book book4 = new Book("El amor en los tiempos del cólera", "978-84-376-0497-8", "Gabriel Garcia Marquez", 1985);
         
         // Agregar libros a la biblioteca
-        System.out.println("📚 AGREGANDO LIBROS A LA BIBLIOTECA:");
+        System.out.println("AGREGANDO LIBROS A LA BIBLIOTECA:");
         library.addBook(book1);
         library.addBook(book2);
         library.addBook(book3);
         library.addBook(book4);
-        System.out.println("✅ Libros agregados exitosamente");
+        System.out.println("Libros agregados exitosamente");
         
         
         // Mostrar información de la biblioteca
-        System.out.println("\n📊 INFORMACIÓN DE LA BIBLIOTECA:");
+        System.out.println("\nINFORMACION DE LA BIBLIOTECA:");
         System.out.println(library);
         System.out.println("\n" + library.getStatistics());
         
         // Buscar libros por título
-        System.out.println("\n🔍 BÚSQUEDA POR TÍTULO ('amor'):");
+        System.out.println("\nBUSQUEDA POR TITULO ('amor'):");
         LinkedList<Book> searchResults = library.findBooksByTitle("amor");
         for (int i = 0; i < searchResults.getSize(); i++) {
             System.out.println("  - " + searchResults.getElement(i));
         }
         
         // Buscar libros por autor
-        System.out.println("\n🔍 BÚSQUEDA POR AUTOR ('García Márquez'):");
-        LinkedList<Book> authorBooks = library.findBooksByAuthor("García Márquez");
+        System.out.println("\nBUSQUEDA POR AUTOR ('Garcia Marquez'):");
+        LinkedList<Book> authorBooks = library.findBooksByAuthor("Garcia Marquez");
         for (int i = 0; i < authorBooks.getSize(); i++) {
             System.out.println("  - " + authorBooks.getElement(i));
         }
         
         // Prestar algunos libros
-        System.out.println("\n📖 SIMULANDO PRÉSTAMOS:");
+        System.out.println("\n SIMULANDO PRESTAMOS:");
         Book foundBook = library.findBookByIsbn("978-84-376-0494-7");
         if (foundBook != null && foundBook.lend()) {
-            System.out.println("✅ Se prestó: " + foundBook.getTitle());
+            System.out.println("Se presto: " + foundBook.getTitle());
         }
         
         foundBook = library.findBookByIsbn("978-84-376-0495-4");
         if (foundBook != null && foundBook.lend()) {
-            System.out.println("✅ Se prestó: " + foundBook.getTitle());
+            System.out.println("Se presto: " + foundBook.getTitle());
         }
         
         // Mostrar libros disponibles y prestados
-        System.out.println("\n📚 LIBROS DISPONIBLES:");
+        System.out.println("\n LIBROS DISPONIBLES:");
         LinkedList<Book> available = library.getAvailableBooks();
         for (int i = 0; i < available.getSize(); i++) {
             System.out.println("  - " + available.getElement(i));
         }
         
-        System.out.println("\n📤 LIBROS PRESTADOS:");
+        System.out.println("\nLIBROS PRESTADOS:");
         LinkedList<Book> loaned = library.getLoanedBooks();
         for (int i = 0; i < loaned.getSize(); i++) {
             System.out.println("  - " + loaned.getElement(i));
         }
         
         // Mostrar estadísticas finales
-        System.out.println("\n📊 ESTADÍSTICAS FINALES:");
+        System.out.println("\n ESTADISTICAS FINALES:");
         System.out.println(library.getStatistics());
         
         // Procesar argumentos si se proporcionan
         if (args.length > 0) {
-            System.out.println("\n💻 ARGUMENTOS RECIBIDOS:");
+            System.out.println("\n ARGUMENTOS RECIBIDOS:");
             for (int i = 0; i < args.length; i++) {
                 System.out.println("  " + (i + 1) + ": " + args[i]);
             }
         }
         
 
-        System.out.println("Demostración Pila:");
+        System.out.println("Demostracion Pila:");
         Book deshacer = library.findBookByIsbn
         ("978-84-376-0494-7");
         if (deshacer != null) {
@@ -98,6 +98,6 @@ public class Main {
         }
          
 
-        System.out.println("\n🎉 Demostración completada.");
+        System.out.println("\n Demostracion completada.");
     }
 }
